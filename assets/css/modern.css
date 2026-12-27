@@ -56,7 +56,7 @@
 .mx hr { background-color: var(--mx-line); height: 1px; }
 
 /* Make every page title block feel like a hero without touching markup */
-.mx .mx-lead { font-size: 1.12rem; max-width: 52rem; }
+.mx .mx-lead { font-size: 1.12rem; }
 .mx .mx-sub { color: var(--mx-muted); max-width: 50rem; margin: 0 0 1.2rem; }
 
 /* ---------- Cards ---------- */
@@ -307,3 +307,48 @@ html { scroll-behavior: smooth; }
 .mx h2 + hr + p[style*="smaller"],
 .mx .mx-blank { display: none; }
 .mx > hr { margin: 1.5rem 0; }
+
+/* ---------- Home page extras ---------- */
+.mx mark.mx-hl {
+  background: linear-gradient(transparent 55%, #f0d9a8 55%);
+  color: var(--mx-navy);
+  font-weight: 700;
+  padding: 0 0.15rem;
+}
+.mx .mx-badges { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 1.2rem 0 1.6rem; }
+.mx .mx-badge {
+  display: flex; align-items: center; gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #fbf5e8, #fff);
+  border: 1px solid #ecdcb8;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.mx .mx-badge:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(138, 100, 41, 0.18); }
+.mx .mx-bico {
+  flex: none; width: 3rem; height: 3rem; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--mx-navy); color: #e6c98a;
+}
+.mx .mx-badge strong { display: block; font-size: 1.05rem; color: var(--mx-navy); }
+.mx .mx-badge span:not(.mx-bico) { font-size: 0.9rem; color: var(--mx-muted); }
+
+.mx .mx-sico { color: #e6c98a; margin-bottom: 0.3rem; display: flex; justify-content: center; }
+.mx .mx-stats .mx-stat p { color: #d3e1ec; font-size: 0.9rem; margin-top: 0.4rem; }
+
+.mx .mx-news { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.mx .mx-newsitem p { font-size: 0.95rem; }
+
+.mx .mx-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.mx .mx-tab {
+  font: inherit; font-weight: 700; font-size: 0.92rem;
+  padding: 0.5rem 1.1rem; border-radius: 999px;
+  border: 1px solid var(--mx-line); background: #fff; color: var(--mx-navy);
+  cursor: pointer; transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+.mx .mx-tab:hover { transform: translateY(-1px); border-color: var(--mx-teal); }
+.mx .mx-tab.is-on { background: var(--mx-navy); color: #fff; border-color: var(--mx-navy); box-shadow: 0 0 0 3px #f0d9a8; }
+.mx .mx-panel[hidden] { display: none; }
+.mx .mx-panel h3 { margin-top: 0; }
+.mx .mx-panels { animation: mx-fade 0.3s ease; min-height: 9rem; }
+@keyframes mx-fade { from { opacity: 0.4; } to { opacity: 1; } }
