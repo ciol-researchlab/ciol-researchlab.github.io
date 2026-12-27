@@ -221,7 +221,9 @@
 .mx ol.mx-pubs > li > hr { display: none; }
 .mx ol.mx-pubs > li > span:first-child { font-size: 1.1rem !important; font-weight: 700 !important; line-height: 1.35; display: block; margin-bottom: 0.3rem; }
 .mx ol.mx-pubs > li > br { display: none; }
-.mx ol.mx-pubs > li > b { display: block; font-weight: 500; color: var(--mx-muted); font-size: 0.93rem; margin-bottom: 0.45rem; }
+.mx ol.mx-pubs .mx-authors { display: block; line-height: 1.45; color: var(--mx-muted); font-size: 0.93rem; margin-bottom: 0.45rem; }
+.mx ol.mx-pubs .mx-authors b { font-weight: 700; color: var(--mx-navy); }
+.mx ol.mx-pubs .mx-authors a { display: inline; padding: 0; border: 0; background: none; border-radius: 0; margin: 0; font-size: inherit; }
 .mx ol.mx-pubs > li > span:nth-of-type(2) {
   display: inline-block;
   background: #e6edf7;
@@ -231,7 +233,7 @@
   font-size: 0.85rem;
   margin: 0 0.4rem 0.4rem 0;
 }
-.mx ol.mx-pubs > li > a:has(> span), .mx ol.mx-pubs > li > a:not(:has(> span)):is([href*="openreview"],[href*="arxiv"],[href*="github"],[href*="aclanthology"]) {
+.mx ol.mx-pubs > li > a {
   display: inline-block;
   margin: 0 0.3rem 0.3rem 0;
   padding: 0.15rem 0.7rem;

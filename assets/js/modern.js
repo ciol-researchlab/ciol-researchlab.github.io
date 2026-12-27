@@ -14,6 +14,21 @@
     if (!ol.querySelector(':scope > li > span')) return;
     ol.classList.add('mx-pubs');
     ol.querySelectorAll(':scope > li').forEach(function (li) {
+      /* Group the author line (between the first and second <br>) into one block */
+      var brs = li.querySelectorAll(':scope > br');
+      if (brs.length >= 2) {
+        var nodes = [], n = brs[0].nextSibling, ok = true;
+        while (n && n !== brs[1]) {
+          if (n.nodeType === 1 && n.tagName === 'SPAN' && /color/.test(n.getAttribute('style') || '')) ok = false;
+          nodes.push(n); n = n.nextSibling;
+        }
+        if (ok && n === brs[1] && nodes.some(function (x) { return x.textContent.trim(); })) {
+          var wrap = document.createElement('div');
+          wrap.className = 'mx-authors';
+          brs[0].parentNode.insertBefore(wrap, brs[1]);
+          nodes.forEach(function (x) { wrap.appendChild(x); });
+        }
+      }
       Array.prototype.slice.call(li.childNodes).forEach(function (n) {
         if (n.nodeType === 3 && /^\s*\|?\s*$/.test(n.nodeValue)) n.nodeValue = ' ';
       });
