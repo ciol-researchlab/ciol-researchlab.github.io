@@ -4,7 +4,6 @@
  * 2. Prevent iOS text size adjust after orientation change, without disabling
  *    user zoom.
  */
-@import url("https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro");
 
 html {
   font-family: sans-serif;

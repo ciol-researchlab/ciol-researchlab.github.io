@@ -15,6 +15,9 @@
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap">
     <link rel="stylesheet" href="./assets/css/style.css?v=" />
     <link rel="stylesheet" href="./assets/css/modern.css?v=1" />
   </head>
@@ -34,7 +37,7 @@
     <header class="page-header" role="banner">
      
 
-      <img src="./assets/images/ciol.png" style="border-radius: 10%;" alt="CIOL logo" width="100" height="100">
+      <img src="./assets/images/ciol-200.png" style="border-radius: 10%;" alt="CIOL logo" width="100" height="100">
       
 
 
@@ -149,19 +152,19 @@
       </p>
       <div class="row">
         <div class="person">
-          <img src="./assets/persons/MDShafiqulIslam.webp" alt="MD Shafikul Islam">
+          <img loading="lazy" decoding="async" src="./assets/persons/MDShafiqulIslam.webp" alt="MD Shafikul Islam">
           <p><a target="_blank" href="https://www.linkedin.com/in/md-shafikul-islam-sohan/">MD Shafikul Islam</a></p>
           <p><b>Founder</b> and <b>Director</b></p>
         </div>
         <div class="person">
-          <a target="_blank" href="https://azminewasi.github.io/"><img src="./assets/persons/AzmineToushikWasi.webp" alt="Azmine Toushik Wasi"></a>
+          <a target="_blank" href="https://azminewasi.github.io/"><img loading="lazy" decoding="async" src="./assets/persons/AzmineToushikWasi.webp" alt="Azmine Toushik Wasi"></a>
           <p><a target="_blank" href="https://azminewasi.github.io/">Azmine Toushik Wasi</a></p>
           <p><b>Founder</b> and <b>Director</b></p>
         </div>
       </div>
 
       <h2>Explore</h2>
-      <div class="mx-grid">
+      <div class="mx-grid mx-explore">
         <a class="mx-card" href="./research.html"><h3>Research wings</h3><p>Our six research areas and goals.</p></a>
         <a class="mx-card" href="./publications.html"><h3>Publications</h3><p>Browse and search our papers.</p></a>
         <a class="mx-card" href="./updates.html"><h3>News and updates</h3><p>Recent acceptances, grants and events.</p></a>
@@ -213,6 +216,8 @@
         }
         /* Latest news pulled from updates.html (hidden if it cannot be loaded) */
         var box = document.getElementById('mx-news');
+        var cached = null; try { cached = sessionStorage.getItem('mx-news'); } catch (e) {}
+        if (cached) box.innerHTML = cached;
         fetch('./updates.html').then(function (r) { return r.text(); }).then(function (t) {
           var doc = new DOMParser().parseFromString(t, 'text/html');
           var rows = doc.querySelectorAll('table.foo tr'), out = '';
@@ -221,7 +226,7 @@
             if (c.length < 2) continue;
             out += '<div class="mx-card mx-newsitem"><span class="mx-tag">' + c[0].textContent.trim() + '</span><p>' + c[1].innerHTML + '</p></div>';
           }
-          if (out) box.innerHTML = out; else hide();
+          if (out) { box.innerHTML = out; try { sessionStorage.setItem('mx-news', out); } catch (e) {} } else hide();
         }).catch(hide);
         function hide() {
           [box.previousElementSibling, box, document.getElementById('mx-news-link')].forEach(function (e) { if (e) e.remove(); });

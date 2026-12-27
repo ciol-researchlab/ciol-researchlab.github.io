@@ -58,15 +58,4 @@
     update();
   }
 
-  /* Scroll reveal */
-  if (!('IntersectionObserver' in window)) return;
-  var targets = main.querySelectorAll('.mx-card, .person, .mx-hero, .mx-join, table.foo tr, ol.mx-pubs > li, .mx-reveal');
-  if (!targets.length) return;
-  document.documentElement.classList.add('mx-js');
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.08 });
-  targets.forEach(function (el) { el.classList.add('mx-reveal'); io.observe(el); });
 })();

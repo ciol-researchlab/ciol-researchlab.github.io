@@ -226,8 +226,9 @@
 .mx ol.mx-pubs .mx-authors a { display: inline; padding: 0; border: 0; background: none; border-radius: 0; margin: 0; font-size: inherit; }
 .mx ol.mx-pubs > li > span:nth-of-type(2) {
   display: inline-block;
-  background: #e6edf7;
-  color: #12335e !important;
+  background: #f8f0df;
+  border: 1px solid #e6d3a8;
+  color: #7d5a22 !important;
   border-radius: 999px;
   padding: 0.15rem 0.75rem;
   font-size: 0.85rem;
@@ -275,11 +276,11 @@
 
 /* ---------- Motion ---------- */
 html { scroll-behavior: smooth; }
-.mx-js .mx-reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
-.mx-js .mx-reveal.is-in { opacity: 1; transform: none; }
+@keyframes mx-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.mx .mx-card, .mx .person, .mx .mx-hero, .mx .mx-join, .mx .mx-badge, .mx table.foo tr, .mx ol > li { animation: mx-in 0.4s ease backwards; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .mx-js .mx-reveal { opacity: 1; transform: none; transition: none; }
+  .mx .mx-card, .mx .person, .mx .mx-hero, .mx .mx-join, .mx .mx-badge, .mx table.foo tr, .mx ol > li { animation: none; }
 }
 
 @media screen and (max-width: 42em) {
@@ -295,7 +296,7 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Shared header: navy and gold (applies to every page that loads this file) ---------- */
 .page-header {
-  background: linear-gradient(135deg, rgba(8, 26, 52, 0.9), rgba(18, 51, 94, 0.82)), url('../images/bg.webp') center / cover no-repeat !important;
+  background: linear-gradient(135deg, rgba(8, 26, 52, 0.9), rgba(18, 51, 94, 0.82)), url('../images/bg-1280.webp') center / cover no-repeat !important;
   border-bottom: 4px solid #a67c3d;
 }
 .page-header .btn { color: rgba(255, 255, 255, 0.85); }
@@ -390,4 +391,58 @@ html { scroll-behavior: smooth; }
   font-style: normal; font-weight: 800; font-size: 0.72rem;
   margin-left: 0.5rem; padding: 0.05rem 0.4rem; border-radius: 0.3rem;
   background: var(--mx-teal); color: #fff;
+}
+
+/* Reserve space for the news feed so the page does not jump when it loads */
+.mx .mx-news:empty { min-height: 12rem; }
+@media screen and (max-width: 42em) { .mx .mx-news:empty { min-height: 30rem; } }
+
+/* ---------- Screen-size fixes ---------- */
+.mx { overflow-wrap: break-word; }
+.mx img, .mx svg { max-width: 100%; }
+.mx .mx-tabs { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 0.3rem; -webkit-overflow-scrolling: touch; }
+.mx .mx-tab { flex: none; }
+@media screen and (min-width: 56em) { .mx .mx-tabs { flex-wrap: wrap; overflow: visible; } }
+.mx .mx-chips { row-gap: 0.5rem; }
+.mx .mx-stats { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+@media screen and (max-width: 42em) {
+  .mx .mx-stats .mx-num { font-size: 3.2rem; }
+  .mx .mx-hero { padding: 1.2rem 1.1rem; }
+  .mx .mx-hero .mx-btn { margin: 0.25rem 0.4rem 0.25rem 0 !important; }
+  .mx .mx-lead, .mx p { text-align: left !important; }
+  .mx .row { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .mx .mx-vtier { min-width: 0; align-self: flex-start; }
+  .mx .mx-card, .mx .person { padding-left: 1rem; padding-right: 1rem; }
+  .mx table.foo { padding-left: 1rem; }
+}
+@media screen and (min-width: 120em) { .mx .mx-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); } }
+.mx .mx-grid.mx-explore { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+
+/* Avoid 2+1 orphan rows on tablets; stack cleanly on phones */
+.mx .mx-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.mx .mx-badges { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+@media screen and (max-width: 42em) {
+  .mx .mx-grid, .mx .mx-badges { grid-template-columns: 1fr; }
+  .mx .mx-grid.mx-explore { grid-template-columns: 1fr 1fr; }
+}
+
+.mx ol.mx-pubs > li > span:nth-of-type(2) b { color: #7d5a22; }
+@media screen and (max-width: 56em) { .mx .mx-badges { grid-template-columns: 1fr; } }
+
+/* ---------- Consistent header size on every page ---------- */
+.page-header {
+  box-sizing: border-box;
+  min-height: 22rem;
+  padding: 2rem 1rem 1.2rem !important;
+}
+.page-header > img { width: 84px; height: 84px; }
+.page-header .project-name {
+  font-size: clamp(1.35rem, 3.1vw, 2.4rem) !important;
+  line-height: 1.2;
+  margin: 0.6rem 0 1.1rem !important;
+}
+.page-header .btn { margin-bottom: 0.7rem; }
+@media screen and (max-width: 42em) {
+  .page-header { min-height: 14rem; padding: 1.5rem 1rem 1rem !important; }
+  .page-header .project-name { font-size: 1.3rem !important; }
 }
