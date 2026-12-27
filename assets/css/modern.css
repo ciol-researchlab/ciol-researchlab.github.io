@@ -352,3 +352,42 @@ html { scroll-behavior: smooth; }
 .mx .mx-panel h3 { margin-top: 0; }
 .mx .mx-panels { animation: mx-fade 0.3s ease; min-height: 9rem; }
 @keyframes mx-fade { from { opacity: 0.4; } to { opacity: 1; } }
+
+/* Venue tiers */
+.mx .mx-venues { display: grid; gap: 0.7rem; }
+.mx .mx-vrow { display: flex; align-items: flex-start; gap: 0.9rem; }
+.mx .mx-vrow > div { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.mx .mx-vtier {
+  flex: none; min-width: 5.6rem; text-align: center;
+  padding: 0.3rem 0.6rem; border-radius: 0.5rem;
+  font-weight: 800; font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase;
+  background: #eef1f5; color: var(--mx-muted);
+}
+.mx .t-astar { background: var(--mx-navy); color: #e6c98a; }
+.mx .t-a { background: #8a6429; color: #fff; }
+.mx .t-b { background: #d9b97a; color: #3d2c0e; }
+.mx .mx-venue {
+  padding: 0.3rem 0.85rem; border-radius: 999px; font-size: 0.92rem; font-weight: 600;
+  background: #fff; color: var(--mx-navy); border: 1px solid var(--mx-line);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.mx .mx-venue:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(17, 54, 84, 0.15); }
+.mx .v-astar { background: var(--mx-navy); color: #fff; border-color: var(--mx-navy); font-size: 1rem; padding: 0.4rem 1rem; }
+.mx .v-a { background: #f6eedf; border-color: #d9b97a; color: #6b4d1d; }
+.mx .v-b { background: #fbf5e8; border-color: #ecdcb8; color: #6b4d1d; }
+.mx .v-w { background: #f6f8fb; color: var(--mx-muted); font-weight: 500; }
+@media screen and (max-width: 42em) { .mx .mx-vrow { flex-direction: column; gap: 0.4rem; } }
+
+/* Bigger numbers in home stat tiles */
+.mx .mx-stats .mx-stat { padding: 1.6rem 1.2rem; }
+.mx .mx-stats .mx-num { font-size: 4.2rem; font-weight: 800; line-height: 1; color: #e6c98a; margin-bottom: 0.4rem; }
+.mx .mx-stats .mx-unit { font-size: 0.9rem; color: #fff; }
+
+/* Journals row */
+.mx .t-j { background: #1d4f91; color: #fff; }
+.mx .v-j { background: #eef3fa; border-color: #c5d5ea; color: var(--mx-navy); }
+.mx .mx-q {
+  font-style: normal; font-weight: 800; font-size: 0.72rem;
+  margin-left: 0.5rem; padding: 0.05rem 0.4rem; border-radius: 0.3rem;
+  background: var(--mx-teal); color: #fff;
+}
