@@ -8,10 +8,283 @@
     <meta name="author" content="Azmine Toushik Wasi, Computational Intelligence and Operations Laboratory (CIOL)">
     <meta property="og:image" content="./assets/images/cover.png">
     <link rel="shortcut icon" href="./assets/images/ciol.png" type="image/x-icon">
-    <meta name="theme-color" content="#157878" />
+    <meta name="theme-color" content="#12335e" />
     <title>Openings | Computational Intelligence and Operations Laboratory (CIOL)</title>
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="stylesheet" href="./assets/css/style.css?v=" />
+    <link rel="stylesheet" href="./assets/css/modern.css?v=1" />
+    <style>
+      /* Page-scoped styles for the Openings page */
+      .op {
+        --op-navy: #12335e;
+        --op-teal: #8a6429;
+        --op-teal-soft: #f6eedf;
+        --op-indigo: #1d4f91;
+        --op-green: #1f7a4d;
+        --op-green-soft: #e7f5ed;
+        --op-red: #a63d3d;
+        --op-red-soft: #faeceb;
+        --op-line: #dde5ea;
+        --op-bg: #f6f8fb;
+        color: var(--op-navy);
+      }
+      .op h1, .op h2, .op h3, .op h4 { color: var(--op-navy); }
+      .op a { color: #1d4f91; }
+
+      /* Page title */
+      .op-title { display: inline-block; padding-bottom: 0.6rem; border-bottom: 4px solid var(--op-teal); margin: 0 0 0.9rem; font-size: 2.2rem; line-height: 1.2; }
+      .op-lead { font-size: 1.12rem; max-width: 52rem; margin: 0 0 0.9rem; }
+
+      /* Section headings */
+      .op h2.op-h2 {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin: 3rem 0 0.4rem;
+        font-size: 1.65rem;
+      }
+      .op h2.op-h2::before {
+        content: "";
+        width: 0.35rem;
+        height: 1.7rem;
+        border-radius: 0.2rem;
+        background: var(--op-teal);
+      }
+      .op .op-sub { margin: 0 0 1.4rem; color: #4a6479; max-width: 50rem; }
+      .op h3.op-h3 { margin: 2rem 0 0.8rem; font-size: 1.2rem; }
+
+      /* Jump-link chips */
+      .op-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 0.5rem; }
+      .op .op-chips a {
+        padding: 0.4rem 0.9rem; border-radius: 999px; background: var(--op-teal-soft);
+        color: var(--op-teal); font-size: 0.9rem; font-weight: 600;
+        border: 1px solid transparent; transition: background-color 0.2s, color 0.2s;
+      }
+      .op .op-chips a:hover { background: var(--op-teal); color: #fff; }
+      html { scroll-behavior: smooth; }
+      .op h2.op-h2 { scroll-margin-top: 1rem; }
+
+      /* Scroll reveal (only active when JS is running) */
+      .op-js .op-reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+      .op-js .op-reveal.is-in { opacity: 1; transform: none; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .op-dot { animation: none; }
+        .op-js .op-reveal { opacity: 1; transform: none; transition: none; }
+      }
+
+      /* Timeline hover */
+      .op-timeline li { transition: transform 0.2s; }
+      .op-timeline li:hover { transform: translateX(4px); }
+      .op-timeline li:hover::before { background: var(--op-navy); }
+
+      /* Generic grid + card */
+      .op-grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+      .op-card {
+        background: #fff;
+        border: 1px solid var(--op-line);
+        border-radius: 0.8rem;
+        padding: 1.3rem 1.4rem;
+        box-shadow: 0 1px 3px rgba(17, 54, 84, 0.06);
+      }
+      .op-card { transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s; }
+      .op-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(17, 54, 84, 0.13); border-color: #bcd3dc; }
+      .op-card h3, .op-card h4 { margin: 0 0 0.5rem; font-size: 1.12rem; }
+      .op-card p { margin: 0 0 0.7rem; font-size: 0.98rem; }
+      .op-card p:last-child { margin-bottom: 0; }
+
+      /* Availability cards */
+      .op-status { border-top: 5px solid var(--op-line); display: flex; flex-direction: column; position: relative; }
+      .op-status.is-open {
+        border-color: #bfe3cf;
+        border-top-color: var(--op-green);
+        background: linear-gradient(180deg, #f4fbf7, #fff 55%);
+        box-shadow: 0 6px 22px rgba(31, 122, 77, 0.16);
+      }
+      .op-status.is-closed {
+        background: #eef0f2;
+        border-color: #d5d9dd;
+        border-top-color: #aab1b8;
+        box-shadow: none;
+        color: #6b7782;
+      }
+      .op-status.is-closed h3, .op-status.is-closed a { color: #6b7782; }
+      .op-status.is-closed:hover { transform: none; box-shadow: none; }
+      .op-status.is-closed .op-lock {
+        position: absolute; top: 1rem; right: 1.2rem;
+        font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #8a949d;
+      }
+      .op-dot {
+        display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%;
+        background: var(--op-green); margin-right: 0.45rem; vertical-align: middle;
+        animation: op-pulse 1.8s ease-out infinite;
+      }
+      @keyframes op-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(31, 122, 77, 0.55); }
+        100% { box-shadow: 0 0 0 0.6rem rgba(31, 122, 77, 0); }
+      }
+      .op a.op-btn.is-disabled {
+        background: #d5d9dd; color: #8a949d; cursor: not-allowed; pointer-events: none; transform: none;
+      }
+      .op a.op-link-quiet { display: inline-block; margin-top: 0.7rem; font-size: 0.88rem; font-weight: 600; color: #6b7782; text-decoration: underline; }
+      .op a.op-link-quiet:hover { color: var(--op-navy); }
+      .op-badge {
+        align-self: flex-start;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 0.2rem 0.65rem;
+        border-radius: 999px;
+        margin-bottom: 0.7rem;
+      }
+      .is-open .op-badge { background: var(--op-green-soft); color: var(--op-green); }
+      .is-closed .op-badge { background: #dfe3e6; color: #6b7782; }
+      .op-status .op-btn { margin-top: auto; align-self: flex-start; }
+
+      /* Buttons */
+      .op a.op-btn {
+        display: inline-block;
+        padding: 0.65rem 1.2rem;
+        border-radius: 0.5rem;
+        background: var(--op-teal);
+        color: #fff;
+        font-weight: 600;
+        font-size: 0.98rem;
+        transition: background-color 0.2s, transform 0.2s;
+      }
+      .op a.op-btn:hover { background: #6b4d1d; color: #fff; transform: translateY(-1px); }
+
+      /* How to apply steps */
+      .op-steps { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); counter-reset: apply; margin-top: 1rem; }
+      .op-step {
+        counter-increment: apply;
+        background: var(--op-bg);
+        border-radius: 0.8rem;
+        padding: 1.2rem 1.3rem 1.2rem 1.3rem;
+        position: relative;
+      }
+      .op-step::before {
+        content: counter(apply);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.9rem;
+        height: 1.9rem;
+        border-radius: 50%;
+        background: var(--op-navy);
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.95rem;
+        margin-bottom: 0.6rem;
+      }
+      .op-step h4 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+      .op-step p { margin: 0; font-size: 0.95rem; }
+
+      /* Two formats */
+      .op-format .op-tag {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--op-teal);
+        margin-bottom: 0.4rem;
+      }
+
+      /* Timeline */
+      .op-timeline { list-style: none; margin: 1rem 0 0; padding: 0; counter-reset: tl; }
+      .op-timeline li {
+        counter-increment: tl;
+        position: relative;
+        padding: 0 0 1.4rem 3.4rem;
+        margin: 0;
+      }
+      .op-timeline li::before {
+        content: counter(tl);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 2.3rem;
+        height: 2.3rem;
+        border-radius: 50%;
+        background: var(--op-teal);
+        color: #fff;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1;
+      }
+      .op-timeline li::after {
+        content: "";
+        position: absolute;
+        left: 1.1rem;
+        top: 2.3rem;
+        bottom: 0;
+        width: 2px;
+        background: var(--op-line);
+      }
+      .op-timeline li:last-child { padding-bottom: 0; }
+      .op-timeline li:last-child::after { display: none; }
+      .op-timeline strong { display: block; font-size: 1.05rem; margin-bottom: 0.15rem; }
+      .op-timeline span { font-size: 0.97rem; }
+
+      /* Provide cards */
+      .op-provide .op-ico {
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 0.6rem;
+        background: var(--op-teal-soft);
+        color: var(--op-teal);
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 0.7rem;
+        font-size: 0.95rem;
+      }
+      .op-note { font-size: 0.88rem; color: #4a6479; }
+
+      /* Publication cards */
+      .op-pub { border-left: 5px solid var(--op-indigo); }
+
+      /* Stats */
+      .op-stat { text-align: center; background: var(--op-navy); color: #fff; border: 0; }
+      .op-stat .op-num { font-size: 2.2rem; font-weight: 700; line-height: 1.1; color: #fff; }
+      .op-stat .op-unit { font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: #e6c98a; margin: 0.15rem 0 0.6rem; }
+      .op-stat p { font-size: 0.93rem; color: #d3e1ec; }
+
+      /* Fit panels */
+      .op-fit ul { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+      .op-fit li { position: relative; padding-left: 1.7rem; margin-bottom: 0.65rem; font-size: 0.98rem; }
+      .op-fit li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+      .op-fit.yes { background: var(--op-green-soft); border-color: #bfe3cf; }
+      .op-fit.yes h3 { color: var(--op-green); }
+      .op-fit.yes li::before { content: "\2713"; color: var(--op-green); }
+      .op-fit.no { background: var(--op-red-soft); border-color: #efcdca; }
+      .op-fit.no h3 { color: var(--op-red); }
+      .op-fit.no li::before { content: "\2715"; color: var(--op-red); }
+
+      /* Closing call to action */
+      .op-cta {
+        margin-top: 3rem;
+        padding: 2rem 1.6rem;
+        border-radius: 1rem;
+        text-align: center;
+        background: linear-gradient(120deg, #0d2747, #1d4f91);
+        color: #fff;
+      }
+      .op-cta h2 { color: #fff; margin: 0 0 0.5rem; font-size: 1.5rem; }
+      .op-cta p { margin: 0 auto 1.2rem; max-width: 40rem; color: #e3eff6; }
+      .op .op-cta a.op-btn { background: #fff; color: var(--op-navy); }
+      .op .op-cta a.op-btn:hover { background: #f6eedf; color: var(--op-navy); }
+
+      @media screen and (max-width: 42em) {
+        .op-title { font-size: 1.7rem; }
+        .op h2.op-h2 { font-size: 1.4rem; }
+      }
+    </style>
   </head>
   <body>
     <header class="page-header" role="banner">
@@ -46,113 +319,207 @@
       </script>
     </header>
 
-    <main id="content" class="main-content" role="main">
-      <h1>Openings and Collaborations</h1>
-      <hr style="height:6px;border-width:0;color:gray;background-color:gray">
+    <main id="content" class="main-content op" role="main">
 
-      <p style="text-align: justify;">
-        CIOL is always looking for strong, self-motivated, and hardworking research students and collaborators. If you are interested in joining or collaborating with the lab, please email your CV and a short personal description, including your research interests, to <a href="mailto:ciol.management@gmail.com">ciol.management@gmail.com</a>.
+      <!-- Title and introduction -->
+      <h1 class="op-title">Openings and Collaborations</h1>
+      <p class="op-lead">
+        CIOL is always looking for strong, self-motivated, and hardworking research students and collaborators. Students and researchers from any university are welcome, provided their research interests align with the lab's areas of work.
       </p>
 
-      <p style="text-align: justify;">
-        Students and researchers from any university are welcome to join us, provided that their research interests align with the lab's areas of work. We are open to everyone who is enthusiastic about learning, contributing, and collaborating.
+      <nav class="op-chips" aria-label="On this page">
+        <a href="#availability">Availability</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#provide">What we provide</a>
+        <a href="#expect">What we expect</a>
+        <a href="#fit">Is it a fit?</a>
+      </nav>
+
+      <!-- Availability -->
+      <h2 id="availability" class="op-h2">Current availability</h2>
+      <p class="op-sub">Here is what is open right now.</p>
+
+      <div class="op-grid">
+        <div class="op-reveal op-card op-status is-open">
+          <span class="op-badge"><span class="op-dot"></span>Open now</span>
+          <h3>Work on your own research idea</h3>
+          <p>
+            The own-idea track is currently the <b>only way to join CIOL</b>. If you have a research idea and would like guidance from us, get in touch. We aim to send you <b>feedback within 2 weeks</b>.
+          </p>
+          <p>
+            If your idea aligns with our research areas, we will try to match you with a suitable mentor and move you onto the own-idea track described below.
+          </p>
+          <a class="op-btn" href="mailto:ciol.management@gmail.com?subject=OWN%20IDEA">Email your idea</a>
+        </div>
+
+        <div class="op-reveal op-card op-status is-closed">
+          <span class="op-lock">Locked</span>
+          <span class="op-badge">Currently closed</span>
+          <h3>Join a CIOL project</h3>
+          <p>
+            Applications to join CIOL projects are closed. When new positions open, only a few people, around 2 to 5, will be accepted, as preference is given to existing lab members.
+          </p>
+          <p>
+            You are welcome to email us about project positions, but please do not expect a response or any commitment from us before the next opening. Updates will be posted on our website and social media channels.
+          </p>
+          <a class="op-btn is-disabled" href="#availability" aria-disabled="true" tabindex="-1">Applications closed</a>
+          <a class="op-link-quiet" href="mailto:ciol.management@gmail.com">Email us anyway (no reply guaranteed)</a>
+        </div>
+      </div>
+
+      <h3 class="op-h3">How to send us your idea</h3>
+      <div class="op-steps">
+        <div class="op-reveal op-step">
+          <h4>Write to us</h4>
+          <p>Email <a href="mailto:ciol.management@gmail.com?subject=OWN%20IDEA">ciol.management@gmail.com</a> with <b>"OWN IDEA"</b> in the subject line.</p>
+        </div>
+        <div class="op-reveal op-step">
+          <h4>Tell us about you and your idea</h4>
+          <p>Attach your CV and add a short personal description, your research interests, an overview of what you want to work on, and your aim (a publication, higher studies, and so on).</p>
+        </div>
+        <div class="op-reveal op-step">
+          <h4>Hear back within 2 weeks</h4>
+          <p>We compare your idea with our relevant experience and goals, check whether a suitable mentor is available, and send you feedback.</p>
+        </div>
+      </div>
+
+      <!-- How collaboration works -->
+      <h2 id="how-it-works" class="op-h2">How collaboration works at CIOL</h2>
+      <p class="op-sub">
+        CIOL is a research community that connects motivated young researchers with experienced mentors, computational resources, and a collaborative environment. Mentors stay involved from the first discussion to the final submission.
       </p>
 
-      <h2>Current availability</h2>
-      <hr>
+      <h3 class="op-h3">Two ways to collaborate</h3>
+      <div class="op-grid">
+        <div class="op-reveal op-card op-format">
+          <span class="op-tag">Format 1</span>
+          <h4>Project format</h4>
+          <p>You join an ongoing CIOL project and are assigned specific tasks to complete within an agreed timeline. Authorship, roles, and other expectations are discussed and agreed upon <i>before</i> you begin.</p>
+        </div>
+        <div class="op-reveal op-card op-format">
+          <span class="op-tag">Format 2</span>
+          <h4>Own-idea format</h4>
+          <p>You bring your own research idea. We match you with a mentor based on your idea and research area, and you develop it into a full study with their guidance.</p>
+        </div>
+      </div>
 
-      <h3>Joining a CIOL project: currently closed</h3>
-      <p style="text-align: justify;">
-        Applications to join CIOL projects are <b>currently closed</b>. When new positions open, only a few people, around 2 to 5, will be accepted into these projects, as preference is given to existing lab members.
-      </p>
-
-      <p style="text-align: justify;">
-        You are welcome to email us about project positions, but please do not expect a response or any commitment from us before the next opening. Updates will be posted on our website and social media channels when positions become available.
-      </p>
-
-      <h3>Working on your own research idea: open now</h3>
-      <p style="text-align: justify;">
-        The <b>own-idea track is currently the only way to join CIOL</b>. If you have your own research idea and would like guidance from CIOL, you may contact us now. Please include <b>"OWN IDEA"</b> in your email subject line and provide a short overview of what you would like to work on and your aim.
-      </p>
-
-      <p style="text-align: justify;">
-        This helps us compare your idea with our relevant experience and understand your goals, such as preparing a publication or pursuing higher studies. We aim to <b>send you feedback within 2 weeks</b>. If your idea aligns with our research areas, we will try to match you with a suitable mentor and move you onto the own-idea track, as described below.
-      </p>
-
-      <h2>How collaboration works at CIOL</h2>
-      <hr>
-
-      <p style="text-align: justify;">
-        CIOL is a research community that connects motivated young researchers with experienced mentors, computational resources, and a collaborative environment. We work in two formats, and in both, mentors stay involved from the first discussion to the final submission.
-      </p>
-
-      <h3>Two ways to collaborate</h3>
-      <ul style="text-align: justify;">
-        <li><b>Project format.</b> You join an ongoing CIOL project and are assigned specific tasks to complete within an agreed timeline. Authorship, roles, and other expectations are discussed and agreed upon <i>before</i> you begin.</li>
-        <li><b>Own-idea format.</b> You bring your own research idea. We match you with a mentor based on your idea and research area, and you develop it into a full study with their guidance.</li>
-      </ul>
-
-      <h3>The own-idea pathway, step by step</h3>
-      <ol style="text-align: justify;">
-        <li><b>Mentor matching.</b> Based on your idea and research area, we pair you with a mentor whose expertise fits.</li>
-        <li><b>Literature review and idea refinement.</b> You review the literature and keep developing your idea through regular discussions with your mentor, who helps sharpen the problem, scope, and methodology.</li>
-        <li><b>Initial experiments.</b> You run preliminary experiments to test whether the idea holds up and is ready to be established as a publishable direction.</li>
-        <li><b>Full-scale experiments.</b> Once the idea is established, you run the complete set of experiments, with technical guidance from your mentor.</li>
-        <li><b>Writing.</b> You write the first draft, and your mentor gives feedback and revisions. The mentor then handles the final polish before submission.</li>
-        <li><b>Submission and publication.</b> CIOL supports the submission process, as described below.</li>
+      <h3 class="op-h3">The own-idea pathway, step by step</h3>
+      <ol class="op-timeline op-reveal">
+        <li><strong>Mentor matching</strong><span>Based on your idea and research area, we pair you with a mentor whose expertise fits.</span></li>
+        <li><strong>Literature review and idea refinement</strong><span>You review the literature and keep developing your idea through regular discussions with your mentor, who helps sharpen the problem, scope, and methodology.</span></li>
+        <li><strong>Initial experiments</strong><span>You run preliminary experiments to test whether the idea holds up and is ready to be established as a publishable direction.</span></li>
+        <li><strong>Full-scale experiments</strong><span>Once the idea is established, you run the complete set of experiments, with technical guidance from your mentor.</span></li>
+        <li><strong>Writing</strong><span>You write the first draft, and your mentor gives feedback and revisions. The mentor then handles the final polish before submission.</span></li>
+        <li><strong>Submission and publication</strong><span>CIOL supports the submission process, as described below.</span></li>
       </ol>
 
-      <h3>What CIOL provides</h3>
-      <ul style="text-align: justify;">
-        <li><b>Mentorship throughout.</b> Guidance on refining the research idea, designing the methodology, solving technical problems, and writing the paper.</li>
-        <li><b>Computational resources.</b> If your work needs high-end GPUs or API access, your mentor will work to arrange them and aims to provide ample resources. Availability is reviewed case by case, so it cannot be guaranteed in every situation.</li>
-        <li><b>Recognition within CIOL.</b> Once your idea is established for publication, after the initial exploration and experiments, you are added to CIOL's central groups and listed on our <a href="./team.html">Team page</a>.</li>
-        <li><b>Publication support.</b> CIOL handles the logistics of conference and journal publication, as outlined below.</li>
-      </ul>
+      <!-- What CIOL provides -->
+      <h2 id="provide" class="op-h2">What CIOL provides</h2>
+      <p class="op-sub">Support at every stage, from the first idea to the published paper.</p>
 
-      <h3>Publication support</h3>
-      <p style="text-align: justify;">
-        <b>Conferences.</b> The CIOL team usually handles the conference attendance side of publishing. Funds are not distributed to individual students directly. Instead, the team arranges for one of our mentors or advisors to attend and present. If you can arrange your own funding, you are welcome to attend and present your paper yourself. In some cases, partial financial assistance may be provided, but this is not guaranteed.
-      </p>
-      <p style="text-align: justify;">
-        <b>Journals.</b> In most cases, CIOL covers journal publication fees. We generally prefer not to publish in open-access journals that charge article processing charges (APCs). We may pursue open-access venues when a journal has an open-access agreement with one of our mentors' institutions, allowing us to publish free of charge, or when a mentor or advisor is able to cover the APC.
-      </p>
+      <div class="op-grid">
+        <div class="op-reveal op-card op-provide">
+          <div class="op-ico">M</div>
+          <h4>Mentorship throughout</h4>
+          <p>Guidance on refining the research idea, designing the methodology, solving technical problems, and writing the paper.</p>
+        </div>
+        <div class="op-reveal op-card op-provide">
+          <div class="op-ico">GPU</div>
+          <h4>Computational resources</h4>
+          <p>If your work needs high-end GPUs or API access, your mentor will work to arrange them and aims to provide ample resources.</p>
+          <p class="op-note">Availability is reviewed case by case and cannot be guaranteed in every situation.</p>
+        </div>
+        <div class="op-reveal op-card op-provide">
+          <div class="op-ico">T</div>
+          <h4>Recognition within CIOL</h4>
+          <p>Once your idea is established for publication, after the initial exploration and experiments, you are added to CIOL's central groups and listed on our <a href="./team.html">Team page</a>.</p>
+        </div>
+        <div class="op-reveal op-card op-provide">
+          <div class="op-ico">P</div>
+          <h4>Publication support</h4>
+          <p>CIOL handles the logistics of conference and journal publication, as outlined below.</p>
+        </div>
+      </div>
 
-      <h3>What we expect from you</h3>
-      <p style="text-align: justify;">
+      <h3 class="op-h3">Publication support</h3>
+      <div class="op-grid">
+        <div class="op-reveal op-card op-pub">
+          <h4>Conferences</h4>
+          <p>The CIOL team usually handles the conference attendance side of publishing. Funds are not distributed to individual students directly. Instead, the team arranges for one of our mentors or advisors to attend and present.</p>
+          <p>If you can arrange your own funding, you are welcome to attend and present your paper yourself. In some cases, partial financial assistance may be provided, but this is not guaranteed.</p>
+        </div>
+        <div class="op-reveal op-card op-pub">
+          <h4>Journals</h4>
+          <p>In most cases, CIOL covers journal publication fees. We generally prefer not to publish in open-access journals that charge article processing charges (APCs).</p>
+          <p>We may pursue open-access venues when a journal has an open-access agreement with one of our mentors' institutions, allowing us to publish free of charge, or when a mentor or advisor is able to cover the APC.</p>
+        </div>
+      </div>
+
+      <!-- Expectations -->
+      <h2 id="expect" class="op-h2">What we expect from you</h2>
+      <p class="op-sub">
         CIOL does not offer hand-holding. We provide mentorship, resources, and a collaborative environment, and we expect you to do the independent work of research. In practice, a typical collaboration looks like this:
       </p>
-      <ul style="text-align: justify;">
-        <li>A time commitment of <b>at least 10 to 15 hours of work per week</b> on your research.</li>
-        <li>A scheduled meeting with your mentor of about <b>1 to 2 hours per week</b>.</li>
-        <li>Occasional check-ins by WhatsApp or other messaging between meetings.</li>
-        <li>Independent day-to-day work: reading, coding, running experiments, and drafting.</li>
-      </ul>
 
-      <h3>Is CIOL a good fit for you?</h3>
-      <p style="text-align: justify;">
-        <b>CIOL is a good fit if you:</b>
-      </p>
-      <ul style="text-align: justify;">
-        <li>Are strong in Python and in building ML systems, or are skilled in your own field and have relevant hands-on experience.</li>
-        <li>Can work independently and take ownership of your tasks.</li>
-        <li>Are comfortable with weekly mentor meetings and occasional messaging as your main support.</li>
-      </ul>
-      <p style="text-align: justify;">
-        <b>CIOL is probably not the right fit if you:</b>
-      </p>
-      <ul style="text-align: justify;">
-        <li>Are completely new to research and looking for an introduction to the basics. There are many excellent free resources, including YouTube courses and textbooks, that we recommend working through first.</li>
-        <li>Need constant mentorship, or regular or daily check-ins.</li>
-      </ul>
+      <div class="op-grid">
+        <div class="op-reveal op-card op-stat">
+          <div class="op-num">10&ndash;15+</div>
+          <div class="op-unit">hours per week</div>
+          <p>Of your own work on the research: reading, coding, running experiments, and drafting.</p>
+        </div>
+        <div class="op-reveal op-card op-stat">
+          <div class="op-num">1&ndash;2</div>
+          <div class="op-unit">hours per week</div>
+          <p>A scheduled meeting with your mentor to review progress and plan next steps.</p>
+        </div>
+        <div class="op-reveal op-card op-stat">
+          <div class="op-num">As needed</div>
+          <div class="op-unit">quick check-ins</div>
+          <p>Occasional WhatsApp or other messaging between meetings.</p>
+        </div>
+      </div>
 
-      <p style="text-align: justify;">
-        If this sounds like the right fit, we would be glad to hear from you.
-      </p>
+      <!-- Fit -->
+      <h2 id="fit" class="op-h2">Is CIOL a good fit for you?</h2>
+      <p class="op-sub">Please read this honestly before you apply. It saves time on both sides.</p>
 
-      <p>
-        We look forward to hearing from you at <a href="mailto:ciol.management@gmail.com">ciol.management@gmail.com</a>.
-      </p>
+      <div class="op-grid">
+        <div class="op-reveal op-card op-fit yes">
+          <h3>CIOL is a good fit if you</h3>
+          <ul>
+            <li>Are strong in Python and in building ML systems, or are skilled in your own field and have relevant hands-on experience.</li>
+            <li>Can work independently and take ownership of your tasks.</li>
+            <li>Are comfortable with weekly mentor meetings and occasional messaging as your main support.</li>
+          </ul>
+        </div>
+        <div class="op-reveal op-card op-fit no">
+          <h3>CIOL is probably not the right fit if you</h3>
+          <ul>
+            <li>Are completely new to research and looking for an introduction to the basics. There are many excellent free resources, including YouTube courses and textbooks, that we recommend working through first.</li>
+            <li>Need constant mentorship, or regular or daily check-ins.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Closing call to action -->
+      <div class="op-reveal op-cta">
+        <h2>Ready to share your idea?</h2>
+        <p>If this sounds like the right fit, we would be glad to hear from you. Put <b>"OWN IDEA"</b> in the subject line and tell us what you would like to work on.</p>
+        <a class="op-btn" href="mailto:ciol.management@gmail.com?subject=OWN%20IDEA">ciol.management@gmail.com</a>
+      </div>
     </main>
+    <script>
+      (function () {
+        var els = document.querySelectorAll('.op-reveal');
+        if (!('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('op-js');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      })();
+    </script>
   </body>
 </html>
