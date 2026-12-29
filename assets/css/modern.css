@@ -471,3 +471,15 @@ html { scroll-behavior: smooth; }
   .page-header { padding: 1.2rem 1rem 0.5rem !important; }
   .main-content.mx { padding-top: 0.8rem !important; }
 }
+
+/* Home highlight spotlight */
+.mx .mx-spot { position: relative; margin: 1.6rem 0 1.8rem; padding: 1.3rem 1.5rem 1.2rem 1.7rem; border-radius: 16px; background: linear-gradient(135deg, #0f2a4d, #12335e 60%, #1b3f73); border: 1px solid #d4aa5a; box-shadow: 0 10px 28px rgba(18,51,94,.22); color: #d6e0ef; }
+.mx .mx-spot::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 16px 0 0 16px; background: #d4aa5a; }
+.mx .mx-spot-tag { display: inline-block; background: #d4aa5a; color: #0b2142; font-weight: 700; font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; padding: .15rem .65rem; border-radius: 999px; margin-bottom: .5rem; }
+.mx .mx-spot h2 { color: #fff; font-size: 1.25rem; margin: 0 0 .5rem; display: block; }
+.mx .mx-spot h2::before { display: none; }
+.mx .mx-spot p { color: #d6e0ef; margin: 0 0 .8rem; }
+.mx .mx-spot b { color: #e6c98a; }
+.mx .mx-spot-links { display: flex; flex-wrap: wrap; gap: .5rem; }
+.mx .mx-spot-links a { background: #d4aa5a; color: #0b2142; font-weight: 600; padding: .35rem 1rem; border-radius: 999px; transition: transform .15s, background .15s; }
+.mx .mx-spot-links a:hover { background: #e6c98a; transform: translateY(-2px); }

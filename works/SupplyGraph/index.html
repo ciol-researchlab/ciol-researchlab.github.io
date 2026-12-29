@@ -28,7 +28,9 @@
     gtag('config', 'G-0BCJB6WCFC');
   </script>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro&display=swap"
         rel="stylesheet">
 
   <link rel="stylesheet" href="../0static/css/bulma.min.css">
@@ -38,6 +40,7 @@
   <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
   <link rel="stylesheet" href="../0static/css/index.css">
+  <link rel="stylesheet" href="../0static/css/ciol-theme.css?v=1">
   <link rel="icon" href="./static/favicon.svg">
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
@@ -47,9 +50,20 @@
   <script src="../0static/js/index.js"></script>
 </head>
 <body>
+<div class="ciol-bar">
+  <a class="ciol-brand" href="../../index.html"><img src="../../assets/images/ciol-200.png" alt="CIOL logo" width="34" height="34"><span>CIOL</span></a>
+  <nav aria-label="CIOL">
+    <a href="../../index.html">Home</a>
+    <a href="../../publications.html">Publications</a>
+    <a href="../../wings/index.html">Research</a>
+    <a href="../../team.html">Team</a>
+    <a href="../../openings.html">Openings</a>
+  </nav>
+</div>
 
 
-<section class="hero">
+
+<section class="hero ciol-hero">
   <div class="hero-body">
     <div class="container is-max-desktop">
       <div class="columns is-centered">
@@ -127,6 +141,32 @@
         </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Highlight: NVIDIA Kumo Engine -->
+<section class="section ciol-news-wrap">
+  <div class="container is-max-desktop">
+    <div class="ciol-news">
+      <div class="ciol-news-tag"><i class="fas fa-star"></i> Highlight</div>
+      <h3 class="ciol-news-title">SupplyGraph is now the example dataset in NVIDIA's Kumo Engine documentation</h3>
+      <p>
+        One of CIOL's first research projects is the example dataset for NVIDIA's Kumo Engine
+        <b>Explainable AI (XAI) in Supply Chain</b> workflow. The example forecasts the next seven days of
+        sales orders from historical orders and product relationships, then explains the forecast with model
+        sensitivity, group-level comparisons and sampled graph neighborhoods, using both the graph and the
+        temporal structure the dataset was built to provide.
+      </p>
+      <p class="ciol-news-credit">
+        Published at the 4th Workshop on Graphs and More Complex Structures for Learning and Reasoning (AAAI 2024).
+        Congratulations to coauthors MD Shafikul Islam and Adipto Raihan Akib, and to everyone who contributed to the early development of CIOL.
+      </p>
+      <div class="ciol-news-links">
+        <a class="button is-rounded" href="https://docs.nvidia.com/sdgm/kumo-engine/get-started-with-kumo-engine/workflows-and-solutions/supply-chain/xai-in-supply-chain#define-the-forecast-before-explaining-it" target="_blank" rel="noopener"><span class="icon"><i class="fas fa-external-link-alt"></i></span><span>NVIDIA documentation</span></a>
+        <a class="button is-rounded" href="https://arxiv.org/abs/2401.15299" target="_blank" rel="noopener"><span class="icon"><i class="ai ai-arxiv"></i></span><span>Paper (arXiv)</span></a>
+        <a class="button is-rounded" href="https://ciol-researchlab.github.io/works/SupplyGraph/"><span class="icon"><i class="fas fa-globe"></i></span><span>Project page</span></a>
       </div>
     </div>
   </div>

@@ -1,0 +1,117 @@
+/* CIOL theme for project pages in /works (navy + gold, matching the main site). */
+
+:root {
+  --c-navy: #12335e;
+  --c-navy-dark: #0b2142;
+  --c-blue: #1d4f91;
+  --c-gold: #8a6429;
+  --c-gold-light: #e6c98a;
+  --c-cream: #f6eedf;
+  --c-line: #dde5ea;
+  --c-bg: #f6f8fb;
+}
+
+/* ---------- Shared CIOL top bar (all project pages) ---------- */
+.ciol-bar {
+  position: sticky; top: 0; z-index: 3000;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  padding: 0.55rem 1.2rem;
+  background: linear-gradient(135deg, #081a34, var(--c-navy));
+  border-bottom: 3px solid var(--c-gold);
+  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+}
+.ciol-bar a { text-decoration: none; }
+.ciol-brand { display: inline-flex; align-items: center; gap: 0.6rem; color: #fff !important; font-weight: 700; font-size: 1.05rem; letter-spacing: 0.04em; }
+.ciol-brand img { border-radius: 8px; background: #fff; }
+.ciol-bar nav { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.ciol-bar nav a {
+  color: rgba(255, 255, 255, 0.85) !important; font-weight: 600; font-size: 0.92rem;
+  padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid transparent;
+  transition: background-color 0.2s, color 0.2s;
+}
+.ciol-bar nav a:hover { background: rgba(230, 201, 138, 0.2); border-color: var(--c-gold-light); color: #fff !important; }
+@media screen and (max-width: 40em) {
+  .ciol-bar { padding: 0.5rem 0.8rem; }
+  .ciol-bar nav a { padding: 0.3rem 0.6rem; font-size: 0.85rem; }
+}
+
+/* ---------- Bulma ("Nerfies") project pages ---------- */
+body:not(.ciol-dark) { font-family: 'Noto Sans', sans-serif; color: #1f2d3d; background: #fff; }
+html { scroll-behavior: smooth; }
+
+.ciol-hero {
+  background: linear-gradient(180deg, #eef3fa 0%, #ffffff 100%);
+  border-bottom: 1px solid var(--c-line);
+  padding-top: 1.5rem; padding-bottom: 1.5rem;
+}
+.ciol-hero .hero-body { padding-bottom: 1rem; }
+.publication-title { color: var(--c-navy) !important; line-height: 1.2 !important; font-size: clamp(1.7rem, 3.6vw, 2.8rem) !important; }
+.publication-authors { color: #4a6479; }
+.publication-authors a { color: var(--c-blue) !important; font-weight: 600; }
+.publication-authors a:hover { color: var(--c-gold) !important; }
+
+.publication-links .button, .link-block .button {
+  background: var(--c-navy) !important; color: #fff !important; border: 0 !important;
+  border-radius: 999px; padding-left: 1.1em; padding-right: 1.1em;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+.publication-links .button:hover, .link-block .button:hover {
+  background: var(--c-gold) !important; transform: translateY(-2px); box-shadow: 0 6px 14px rgba(18, 51, 94, 0.25);
+}
+
+.section { padding: 2.4rem 1.5rem; }
+.section:nth-of-type(even) { background: var(--c-bg); }
+h2.title, h2.title.is-3 { color: var(--c-navy) !important; position: relative; padding-bottom: 0.6rem; margin-bottom: 1.4rem !important; }
+h2.title::after { content: ""; display: block; width: 3.2rem; height: 4px; border-radius: 2px; background: var(--c-gold); margin: 0.6rem auto 0; }
+h3.title { color: var(--c-navy) !important; }
+.content p, .content li { line-height: 1.7; }
+.content a, .column a:not(.button) { color: var(--c-blue); }
+.content a:hover { color: var(--c-gold); }
+.is-max-desktop { max-width: 70%; }
+@media screen and (max-width: 1000px) { .is-max-desktop { max-width: 100%; } }
+
+img { border-radius: 8px; }
+.content img, .section img { box-shadow: 0 4px 16px rgba(18, 51, 94, 0.12); }
+.content table, table.table { border-radius: 8px; overflow: hidden; }
+.table thead th { background: var(--c-navy); color: #fff !important; }
+.table tr:nth-child(even) { background: #f4f7fb; }
+pre {
+  background: #0b2142 !important; color: #e8eef7 !important; border-radius: 10px; border-left: 4px solid var(--c-gold);
+  overflow-x: auto;
+}
+.tldr, .content b:first-child { color: var(--c-navy); }
+
+.footer { background: var(--c-navy-dark) !important; color: #c7d3e2; border-top: 4px solid var(--c-gold); }
+.footer a { color: var(--c-gold-light) !important; }
+.footer .icon-link { color: #fff !important; }
+
+/* ---------- BengaliMoralBench (dark page) ---------- */
+body.ciol-dark { background: linear-gradient(180deg, #081a34 0%, #10294d 70%) fixed !important; color: #f2f6fb; }
+body.ciol-dark header { top: 4.4rem !important; }
+body.ciol-dark .wrap { padding-top: 9rem !important; }
+body.ciol-dark nav ul ul { background: var(--c-navy-dark) !important; border: 1px solid rgba(230, 201, 138, 0.3); }
+body.ciol-dark .ciol-bar nav a { font-size: 0.92rem; }
+body.ciol-dark h2 { border-left: 4px solid var(--c-gold-light); padding-left: 0.7rem; }
+@media screen and (max-width: 760px) {
+  body.ciol-dark header { position: static !important; transform: none !important; width: auto !important; margin: 1rem; }
+  body.ciol-dark .wrap { padding-top: 0.5rem !important; }
+}
+
+/* ---------- Highlight box (news callout) ---------- */
+.ciol-news-wrap { padding-top: 1.5rem; padding-bottom: 0.5rem; background: transparent !important; }
+.ciol-news {
+  position: relative; padding: 1.5rem 1.7rem 1.4rem; border-radius: 16px;
+  background: linear-gradient(135deg, #0f2a4d 0%, #12335e 60%, #1b3f73 100%);
+  color: #e8eef8; border: 1px solid #d4aa5a; box-shadow: 0 10px 30px rgba(18,51,94,.25);
+  text-align: left;
+}
+.ciol-news::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; border-radius: 16px 0 0 16px; background: #d4aa5a; }
+.ciol-news-tag { display: inline-block; background: #d4aa5a; color: #0b2142; font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; padding: .2rem .7rem; border-radius: 999px; margin-bottom: .7rem; }
+.ciol-news-title { color: #fff; font-size: 1.4rem; font-weight: 700; line-height: 1.3; margin-bottom: .7rem; }
+.ciol-news p { color: #d6e0ef; margin-bottom: .7rem; line-height: 1.6; }
+.ciol-news-credit { font-size: .9rem; color: #b8c6d8 !important; }
+.ciol-news b { color: #e6c98a; }
+.ciol-news-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .4rem; }
+.ciol-news-links .button { background: #d4aa5a; color: #0b2142; border: 0; font-weight: 600; transition: transform .15s, background .15s; }
+.ciol-news-links .button:hover { background: #e6c98a; color: #0b2142; transform: translateY(-2px); }
+@media (max-width: 600px) { .ciol-news { padding: 1.2rem 1.1rem; } .ciol-news-title { font-size: 1.15rem; } }
