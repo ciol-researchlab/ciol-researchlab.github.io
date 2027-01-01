@@ -58,4 +58,19 @@
     update();
   }
 
+  /* Headings with a title="" description: show it as a tap/hover/focus tooltip next to an info icon */
+  document.querySelectorAll('.mx h2[title]').forEach(function (h) {
+    var tip = h.getAttribute('title');
+    if (!tip || !tip.trim()) return;
+    h.removeAttribute('title');
+    var b = document.createElement('span');
+    b.className = 'mx-info';
+    b.tabIndex = 0;
+    b.setAttribute('role', 'note');
+    b.setAttribute('aria-label', tip.trim());
+    b.setAttribute('data-tip', tip.trim());
+    b.textContent = 'i';
+    h.appendChild(b);
+  });
+
 })();

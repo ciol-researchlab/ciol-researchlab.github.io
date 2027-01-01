@@ -483,3 +483,43 @@ html { scroll-behavior: smooth; }
 .mx .mx-spot-links { display: flex; flex-wrap: wrap; gap: .5rem; }
 .mx .mx-spot-links a { background: #d4aa5a; color: #0b2142; font-weight: 600; padding: .35rem 1rem; border-radius: 999px; transition: transform .15s, background .15s; }
 .mx .mx-spot-links a:hover { background: #e6c98a; transform: translateY(-2px); }
+
+/* Collapsible short-term collaborations button */
+.mx details.mx-stc { margin: 2rem 0 1.5rem; text-align: center; }
+.mx details.mx-stc > summary { display: inline-block; cursor: pointer; list-style: none; padding: 0.6rem 1.4rem; border-radius: 999px; background: #12335e; color: #fff; font-weight: 600; border: 1px solid #d4aa5a; transition: background .15s, transform .15s; }
+.mx details.mx-stc > summary::-webkit-details-marker { display: none; }
+.mx details.mx-stc > summary::after { content: " \25BE"; color: #e6c98a; }
+.mx details.mx-stc[open] > summary::after { content: " \25B4"; }
+.mx details.mx-stc > summary:hover { background: #1b3f73; transform: translateY(-2px); }
+.mx details.mx-stc > .row { margin-top: 1.2rem; }
+
+/* Four cards in one row (e.g. Previous Members) */
+.mx .row.row-4 { display: flex !important; flex-wrap: wrap; justify-content: center; }
+.mx .row.row-4 > .person { flex: 0 1 calc(25% - 0.85rem) !important; min-width: 180px; box-sizing: border-box; }
+.mx .row.row-4 .person { padding: 1rem 0.7rem 0.9rem; }
+.mx .row.row-4 .person img { width: 104px; height: 104px; }
+@media (max-width: 56em) { .mx .row.row-4 > .person { flex-basis: calc(50% - 0.6rem) !important; } }
+
+/* Two wide cards (e.g. Project Administrators) */
+.mx .row.row-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 44rem !important; margin-left: auto !important; margin-right: auto !important; }
+.mx .row.row-2 .person { padding: 1.5rem 1.2rem 1.3rem; }
+.mx .row.row-2 .person img { width: 140px; height: 140px; }
+@media (max-width: 40em) { .mx .row.row-2 { grid-template-columns: 1fr; } }
+
+/* ---------- Team page: centered titles and card blocks ---------- */
+.mx.team-page > h1:first-of-type { display: table; margin-left: auto; margin-right: auto; }
+.mx.team-page h2 { justify-content: center; text-align: center !important; flex-wrap: wrap; row-gap: 0.5rem; column-gap: 0.4rem; }
+.mx.team-page h2::before { flex: 0 0 100%; width: auto; height: 0.3rem; border-radius: 0; background: linear-gradient(var(--mx-teal), var(--mx-teal)) center / 3rem 100% no-repeat; }
+/* flex rows so a short last row stays centered */
+.mx.team-page .row:not(.row-4):not(.row-2), .mx.center-rows .row { display: flex !important; flex-wrap: wrap; justify-content: center; }
+.mx.team-page .row:not(.row-4):not(.row-2) > .person, .mx.center-rows .row > .person { flex: 0 1 250px !important; min-width: 210px; box-sizing: border-box; }
+/* Rows of four with fewer than four cards use the standard card width */
+.mx .row.row-4:not(:has(> .person:nth-child(4))) > .person { flex: 0 1 250px !important; }
+
+/* Info icon + tooltip for headings that carry a description */
+.mx h2 { position: relative; }
+.mx .mx-info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 1.15rem; height: 1.15rem; margin-left: 0.5rem; border-radius: 50%; background: #e6edf7; color: #12335e; font: italic 700 0.75rem/1 Georgia, serif; cursor: help; flex: none; vertical-align: middle; }
+.mx .mx-info::after { content: attr(data-tip); position: absolute; left: 50%; top: calc(100% + 0.5rem); transform: translateX(-50%); width: max-content; max-width: min(20rem, 80vw); padding: 0.6rem 0.8rem; border-radius: 0.6rem; background: #12335e; color: #fff; font: 400 0.85rem/1.4 inherit; font-style: normal; text-align: left; box-shadow: 0 8px 24px rgba(18,51,94,.3); opacity: 0; visibility: hidden; transition: opacity .15s; z-index: 20; pointer-events: none; }
+.mx .mx-info:hover::after, .mx .mx-info:focus::after { opacity: 1; visibility: visible; }
+
+.mx.center-rows h3 { text-align: center; }
